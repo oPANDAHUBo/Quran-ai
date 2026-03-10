@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرآن الكريم — The Holy Quran</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1 class="header-title">القرآن الكريم</h1>
+        <p class="header-subtitle">The Holy Quran</p>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button id="nextBtn" class="nav-btn" title="Next Page (higher page number)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <div class="page-info" id="pageNum">1-2</div>
+        <button id="prevBtn" class="nav-btn" title="Previous Page (lower page number)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Surah selector -->
+    <div class="surah-selector-wrap">
+        <select id="surahSelect" class="surah-select">
+            <option value="">— اختر سورة / Select Surah —</option>
+        </select>
+    </div>
+
+    <!-- The Book -->
+    <div class="book-scene">
+        <div class="book" id="book">
+            <!-- Left page (even number in mushaf) -->
+            <div class="page-panel page-left" id="leftPage"></div>
+
+            <!-- Spine -->
+            <div class="book-spine"></div>
+
+            <!-- Right page (odd number in mushaf) -->
+            <div class="page-panel page-right" id="rightPage"></div>
+
+            <!-- Flip overlay — used during animation only -->
+            <div class="flip-page" id="flipPage">
+                <div class="flip-front" id="flipFront"></div>
+                <div class="flip-back" id="flipBack"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="spinner"></div>
+            <p>جاري تحميل القرآن الكريم...</p>
+            <p class="loader-sub">Loading the Holy Quran...</p>
+        </div>
+    </div>
+
+    <!-- Transliteration toggle -->
+    <button id="translitToggle" class="translit-toggle" title="Switch between Arabic and Transliteration">
+        <span id="translitLabel">Transliteration</span>
+    </button>
+
+    <!-- Read-aloud mic button -->
+    <button id="micBtn" class="mic-btn" title="Read aloud — start listening">
+        <svg id="micIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+        <span id="micLabel">Read Aloud</span>
+    </button>
+
+    <!-- Keyboard hint -->
+    <div class="keyboard-hint">
+        <kbd>←</kbd> <kbd>→</kbd> arrow keys, click book halves, or swipe to turn pages
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
